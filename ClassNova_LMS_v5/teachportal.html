@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Faculty Portal | ClassNova LMS</title>
+  <link rel="icon" href="assets/CN_logo.png" type="image/png">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/formstyle.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+  <button type="button" class="auth-theme-toggle" onclick="toggleTheme()">
+    <span class="theme-label">Dark Mode</span>
+  </button>
+
+  <main class="auth-card">
+    <div class="auth-header">
+      <img src="assets/CN_logo.png" alt="ClassNova Logo">
+      <h2>Faculty <span>Portal</span></h2>
+      <p>Customize LMS modules, syllabi, subjects & student grades</p>
+    </div>
+
+    <form onsubmit="handleLogin(event, 'teacher')">
+      <div class="form-group">
+        <label for="loginEmail">Faculty Email or ID</label>
+        <input type="text" id="loginEmail" placeholder="elena.cruz@classnova.edu" required>
+      </div>
+      <div class="form-group">
+        <label for="facultyPass">Password</label>
+        <input type="password" id="facultyPass" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary auth-submit">Open Faculty Command Center</button>
+    </form>
+
+    <div class="auth-footer">
+      Student account? <a href="login.html">Student Login</a>
+    </div>
+  </main>
+
+  <script src="js/animhandler.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

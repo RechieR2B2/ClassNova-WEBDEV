@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up | ClassNova LMS</title>
+  <link rel="icon" href="assets/CN_logo.png" type="image/png">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/formstyle.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+  <button type="button" class="auth-theme-toggle" onclick="toggleTheme()">
+    <span class="theme-label">Dark Mode</span>
+  </button>
+
+  <main class="auth-card">
+    <div class="auth-header">
+      <img src="assets/CN_logo.png" alt="ClassNova Logo">
+      <h2>Class<span>Nova</span></h2>
+      <p>Register as a Student or Faculty Member</p>
+    </div>
+
+    <form onsubmit="handleSignup(event)">
+      <div class="form-group">
+        <label for="signupName">Full Name</label>
+        <input type="text" id="signupName" placeholder="Full Name" required>
+      </div>
+      <div class="form-group">
+        <label for="signupEmail">Email Address</label>
+        <input type="email" id="signupEmail" placeholder="name@classnova.edu" required>
+      </div>
+      <div class="form-group">
+        <label for="signupRole">Role</label>
+        <select id="signupRole">
+          <option value="student">Student</option>
+          <option value="teacher">Teacher / Faculty</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="signupPassword">Password</label>
+        <input type="password" id="signupPassword" placeholder="Create password" required>
+      </div>
+      <button type="submit" class="btn btn-primary auth-submit">Create Account</button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account? <a href="login.html">Log In</a>
+    </div>
+  </main>
+
+  <script src="js/animhandler.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

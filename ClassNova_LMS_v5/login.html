@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | ClassNova LMS</title>
+  <link rel="icon" href="assets/CN_logo.png" type="image/png">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/formstyle.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+  <button type="button" class="auth-theme-toggle" onclick="toggleTheme()">
+    <span class="theme-label">Dark Mode</span>
+  </button>
+
+  <main class="auth-card">
+    <div class="auth-header">
+      <img src="assets/CN_logo.png" alt="ClassNova Logo">
+      <h2>Class<span>Nova</span></h2>
+      <p>Sign in to your role-specific LMS portal</p>
+    </div>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="loginRole">Account Role</label>
+        <select id="loginRole">
+          <option value="student">Student Account</option>
+          <option value="teacher">Teacher / Faculty Account</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="loginEmail">Email or ID</label>
+        <input type="text" id="loginEmail" placeholder="alex.rivera@classnova.edu" required>
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required>
+      </div>
+
+      <div class="auth-links">
+        <a href="teachportal.html">Faculty Portal Login</a>
+        <a href="passwordreset.html">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary auth-submit">Sign In</button>
+    </form>
+
+    <div class="demo-divider">Quick Demo Access</div>
+    <div class="demo-actions">
+      <button type="button" class="btn btn-outline btn-sm" onclick="handleLogin(null, 'student')">Student View</button>
+      <button type="button" class="btn btn-outline btn-sm" onclick="handleLogin(null, 'teacher')">Faculty View</button>
+    </div>
+
+    <div class="auth-footer">
+      Need an account? <a href="signup.html">Sign Up</a>
+    </div>
+  </main>
+
+  <script src="js/animhandler.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

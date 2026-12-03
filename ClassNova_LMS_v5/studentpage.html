@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard | ClassNova LMS</title>
+  <link rel="icon" href="assets/CN_logo.png" type="image/png">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/lmsstyle.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-role="student">
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="assets/CN_logo.png" alt="ClassNova">
+        <h1>Class<span>Nova</span></h1>
+      </div>
+      <div class="role-badge">STUDENT PORTAL</div>
+
+      <ul class="nav-menu">
+        <li class="nav-item active" data-target="sec-dashboard" data-title="Dashboard Overview">Dashboard</li>
+        <li class="nav-item" data-target="sec-syllabus" data-title="Course Syllabus">Course Syllabus</li>
+        <li class="nav-item" data-target="sec-assignments" data-title="Assignments, Activities & Answer Forum">Assignments & Activities</li>
+        <li class="nav-item" data-target="sec-calendar" data-title="School Calendar">School Calendar</li>
+        <li class="nav-item" data-target="sec-scheduler" data-title="Automated Study Scheduler">Automated Scheduler</li>
+        <li class="nav-item" data-target="sec-todos" data-title="To-Do List">To-Do List</li>
+        <li class="nav-item" data-target="sec-performance" data-title="Subject Performance Data">Performance Data</li>
+        <li class="nav-item" data-target="sec-tuition" data-title="School Tuition Data">School Tuition Data</li>
+        
+        <li class="nav-item" data-target="sec-settings" data-title="Account & Profile Settings">Account & Profile</li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-danger btn-sm" onclick="logoutUser()">Logout</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <img src="assets/CN_logo.png" alt="Avatar" class="topbar-avatar user-avatar-img">
+          <div>
+            <h2 id="pageTitle" style="font-size:1.15rem">Dashboard Overview</h2>
+            <small style="color:var(--text-muted)"><span class="user-display-name">User</span> • <span class="user-display-id">ID</span> • <span class="user-display-program">Program</span></small>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="toggleTheme()">
+            <span class="theme-label">Dark Mode</span>
+          </button>
+
+          <button type="button" class="icon-btn" onclick="toggleNotifications()" aria-label="Notifications">
+            🔔
+            <span class="notif-badge" id="notifCount">2</span>
+          </button>
+
+          <div class="notif-dropdown" id="notifDropdown">
+            <div class="section-header" style="margin-bottom:8px">
+              <strong>Notifications</strong>
+              <button type="button" class="btn btn-outline btn-sm" onclick="markAllNotificationsRead()">Mark Read</button>
+            </div>
+            <div id="notifList"></div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <section id="sec-dashboard" class="view-section active">
+          <div class="welcome-banner">
+            <div style="display:flex;align-items:center;gap:14px">
+              <img src="assets/CN_logo.png" alt="Profile" class="profile-avatar-preview user-avatar-img">
+              <div>
+                <h2 id="welcomeBannerHeading">WELCOME, USER</h2>
+                <p style="font-size:0.85rem;color:var(--text-secondary)"><span class="user-display-program">Program</span> — <span class="user-display-bio">Academic workspace</span></p>
+              </div>
+            </div>
+            <span class="badge badge-info" id="semesterBadge">1st Semester 2026-2027</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <h4>Overall Progress</h4>
+              <div class="stat-value" id="overallProgressStat">78%</div>
+              <small style="color:var(--text-muted)">Average across subjects</small>
+            </div>
+            <div class="card stat-card">
+              <h4>Academic Standing</h4>
+              <div class="stat-value" id="academicStandingStat">92.25%</div>
+              <small style="color:var(--success)">Current Term GWA</small>
+            </div>
+            <div class="card stat-card">
+              <h4>Tuition Balance</h4>
+              <div class="stat-value" id="dashboardTuitionBalance">₱6,500</div>
+              <small style="color:var(--text-muted)">After scholarship</small>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h3>Subject Progress, Course Images & Rules</h3>
+            </div>
+            <div id="courseProgressList"></div>
+          </div>
+
+          
+      <div class="card">
+        <div class="section-header">
+          <h3>Course Announcements, Grading Weights & Policies</h3>
+        </div>
+        <div id="coursePoliciesList"></div>
+      </div>
+    
+          
+        </section>
+
+        <section id="sec-syllabus" class="view-section">
+          <div class="card">
+            <div class="section-header">
+              <h3>Course Syllabus & Learning Modules</h3>
+              <select id="syllabusCourseFilter" class="form-control" onchange="renderSyllabus()">
+                <option value="ALL">All Subjects</option>
+              </select>
+            </div>
+            
+            <div id="syllabusList"></div>
+          </div>
+        </section>
+
+        <section id="sec-assignments" class="view-section">
+          <div class="card">
+            <div class="section-header">
+              <h3>Assignments & Activities (File Attachment & Custom Text Submission)</h3>
+            </div>
+            
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Subject</th><th>Title & Submission</th><th>Mode</th><th>Due Date</th><th>Status</th><th>Score</th><th>Action</th></tr>
+                </thead>
+                <tbody id="assignmentsBody"></tbody>
+              </table>
+            </div>
+
+            <div id="submissionWorkspace" class="receipt-modal-box" style="display:none">
+              <div class="section-header">
+                <h4 id="subModalTitle">Submit Work</h4>
+                <span class="badge badge-info" id="subModalModeBadge">Submission Mode</span>
+              </div>
+              <form onsubmit="saveStudentSubmission(event)">
+                <div id="subTextGroup" class="form-group">
+                  <label for="subTextInput">Custom Text Response</label>
+                  <textarea id="subTextInput" rows="4" class="form-control" style="width:100%" placeholder="Type or customize your assignment/activity text submission..."></textarea>
+                </div>
+                <div id="subFileGroup" class="form-group">
+                  <label for="subFileInput">Attach File (PDF, DOCX, ZIP, Image, Code, etc.)</label>
+                  <input type="file" id="subFileInput" class="form-control" style="width:100%">
+                  <small id="subCurrentFileLabel" style="color:var(--text-muted);display:block;margin-top:4px"></small>
+                </div>
+                <div style="display:flex;gap:10px">
+                  <button type="submit" class="btn btn-primary btn-sm">Submit Work</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="closeSubmissionModal()">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h3>Customizable Answer Sheet & Advance Answer Forum</h3>
+              <span class="badge badge-success">Multiple Choice & Reference Key</span>
+            </div>
+            
+            <div id="answerForumList"></div>
+          </div>
+        </section>
+
+        <section id="sec-calendar" class="view-section">
+          <div class="card">
+            <div class="section-header">
+              <h3>School Calendar — December 2026</h3>
+            </div>
+            <form class="input-row" onsubmit="addCalendarEvent(event)">
+              <input type="number" id="eventDay" class="form-control" min="1" max="31" placeholder="Day (1-31)" required style="width:130px">
+              <input type="text" id="eventTitle" class="form-control" placeholder="Event title..." required style="flex:1">
+              <button type="submit" class="btn btn-primary">Add Event</button>
+            </form>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+        </section>
+
+        <section id="sec-scheduler" class="view-section">
+          <div class="card">
+            <div class="section-header">
+              <h3>Automated Study Scheduler</h3>
+            </div>
+            <form class="input-row" onsubmit="generateAutoSchedule(event)">
+              <select id="schedWindow" class="form-control">
+                <option value="morning">Morning (08:00 AM)</option>
+                <option value="afternoon">Afternoon (01:00 PM)</option>
+                <option value="evening">Evening (06:00 PM)</option>
+              </select>
+              <input type="number" id="schedHours" class="form-control" min="1" max="6" value="2" style="width:130px">
+              <button type="submit" class="btn btn-primary">Generate Timetable</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Day</th><th>Time Slot</th><th>Subject</th><th>Study Block</th></tr>
+                </thead>
+                <tbody id="generatedScheduleBody">
+                  <tr><td colspan="4" style="text-align:center;color:var(--text-muted)">Click <strong>Generate Timetable</strong> to build your schedule.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-todos" class="view-section">
+          <div class="card">
+            <div class="section-header">
+              <h3>To-Do List</h3>
+            </div>
+            <form class="input-row" onsubmit="addTodoItem(event)">
+              <input type="text" id="todoText" class="form-control" placeholder="Task description..." required style="flex:1">
+              <select id="todoPriority" class="form-control">
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+              <input type="date" id="todoDue" class="form-control">
+              <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Done</th><th>Task</th><th>Priority</th><th>Due</th><th>Action</th></tr>
+                </thead>
+                <tbody id="todoListBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="sec-performance" class="view-section">
+          <div class="card">
+            <div class="section-header">
+              <h3>Performance Data by Subject (Weighted)</h3>
+            </div>
+            <div style="overflow-x:auto;margin-bottom:18px">
+              <canvas id="performanceCanvas" width="520" height="250"></canvas>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Subject</th><th>Quizzes</th><th>Labs / Activities</th><th>Exams</th><th>Weighted Standing</th></tr>
+                </thead>
+                <tbody id="subjectPerformanceBody"></tbody>
+              </table>
+            </div>
+          </div>
+          
+        </section>
+
+        <section id="sec-tuition" class="view-section">
+          <div class="stats-grid">
+            <div class="card stat-card"><h4>Total Assessment</h4><div class="stat-value" id="tuitionTotal">₱24,500</div></div>
+            <div class="card stat-card"><h4>Scholarship</h4><div class="stat-value" id="tuitionDiscount">-₱4,500</div></div>
+            <div class="card stat-card"><h4>Paid Amount</h4><div class="stat-value" id="tuitionPaid">₱13,500</div></div>
+            <div class="card stat-card"><h4>Balance</h4><div class="stat-value" id="tuitionBalance">₱6,500</div></div>
+          </div>
+
+          <div class="card">
+            <div class="section-header">
+              <h3>Pay Tuition (GCash, PayMaya & ATM Card)</h3>
+              <span class="badge badge-info">Instant Copy Receipt</span>
+            </div>
+            <form class="input-row" onsubmit="processTuitionPayment(event)">
+              <select id="payMethod" class="form-control" onchange="togglePaymentAccountField()">
+                <option value="GCash">GCash</option>
+                <option value="PayMaya">PayMaya</option>
+                <option value="ATM Card">ATM Card</option>
+              </select>
+              <div style="flex:1;min-width:200px">
+                <label id="payAccountLabel" for="payAccountNumber" style="display:none">GCash Mobile Number</label>
+                <input type="text" id="payAccountNumber" class="form-control" style="width:100%" placeholder="e.g. 0917 555 0148" required>
+              </div>
+              <input type="number" id="payAmount" class="form-control" min="100" placeholder="Amount (₱)" required style="width:150px">
+              <button type="submit" class="btn btn-primary">Pay & Generate Receipt</button>
+            </form>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Receipt</th><th>Date</th><th>Method & Account</th><th>Description</th><th>Amount</th><th>Copy Receipt</th></tr>
+                </thead>
+                <tbody id="tuitionLedgerBody"></tbody>
+              </table>
+            </div>
+
+            <div id="receiptCopyBox" class="receipt-modal-box" style="display:none">
+              <div class="receipt-header-line">
+                <div>
+                  <h4 style="color:var(--accent)">Student Copy Receipt</h4>
+                  <small style="color:var(--text-muted)">Reference: <strong id="rcptRef">OR-00000</strong></small>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button type="button" class="btn btn-outline btn-sm" onclick="copyReceiptTextToClipboard()">Copy Text</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="downloadReceiptAsPDF()">Download PDF</button>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="downloadReceiptAsImage()">Download Image (PNG)</button>
+                </div>
+              </div>
+              <div style="font-size:0.88rem;line-height:1.7">
+                <div><strong>Student:</strong> <span id="rcptStudent"></span></div>
+                <div><strong>Date:</strong> <span id="rcptDate"></span></div>
+                <div><strong>Payment Channel:</strong> <span id="rcptMethod"></span></div>
+                <div><strong>Particulars:</strong> <span id="rcptDesc"></span></div>
+                <div style="font-size:1.05rem;color:var(--accent);margin-top:6px"><strong>Amount Paid:</strong> <span id="rcptAmount"></span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        
+
+        <section id="sec-settings" class="view-section">
+          <div class="card" style="max-width:620px">
+            <div class="section-header">
+              <h3>Customizable Account Profile & Theme Settings</h3>
+            </div>
+            <form onsubmit="saveUserSettings(event)">
+              <div style="display:flex;gap:16px;align-items:center;margin-bottom:18px;flex-wrap:wrap">
+                <img id="profileAvatarPreview" src="assets/CN_logo.png" alt="Profile Preview" class="profile-avatar-preview">
+                <div>
+                  <label for="profileImageInput" style="display:block;font-size:0.84rem;font-weight:500;margin-bottom:6px">Profile Photo / Avatar</label>
+                  <input type="file" id="profileImageInput" accept="image/*" class="form-control" onchange="handleProfileImageUpload(this)">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="settingsName">Full Name (Shown in WELCOME, [Account Name])</label>
+                <input type="text" id="settingsName" class="form-control" style="width:100%" required>
+              </div>
+              <div class="form-group">
+                <label for="settingsEmail">Email Address</label>
+                <input type="email" id="settingsEmail" class="form-control" style="width:100%" required>
+              </div>
+              <div class="form-group">
+                <label for="settingsProgram">Program / Department / Section</label>
+                <input type="text" id="settingsProgram" class="form-control" style="width:100%">
+              </div>
+              <div class="form-group">
+                <label for="settingsBio">Account Bio / Notes</label>
+                <textarea id="settingsBio" rows="3" class="form-control" style="width:100%"></textarea>
+              </div>
+              <div class="form-group">
+                <label>Theme Mode</label>
+                <button type="button" class="btn btn-outline" onclick="toggleTheme()">
+                  Switch to <span class="theme-label">Dark Mode</span>
+                </button>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Profile & Account Details</button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/animhandler.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/lmsdata.js"></script>
+  <script src="js/lmsapp.js"></script>
+</body>
+</html>
